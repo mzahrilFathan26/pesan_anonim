@@ -1,0 +1,71 @@
+/* anim.css - smooth animations + checkmark */
+
+/* global transitions */
+* { transition: background-color .22s ease, color .18s ease, transform .12s ease; }
+
+/* bubble appear */
+.bubble { transform-origin: center left; }
+.bubble { transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s; }
+.bubble.enter { animation: bubbleIn .28s ease forwards; }
+@keyframes bubbleIn {
+  0% { opacity: 0; transform: translateY(10px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* modal zoom */
+.modal-card { transform: translateY(6px) scale(.98); opacity: 0; }
+.modal.show .modal-card { animation: modalPop .18s cubic-bezier(.2,.9,.2,1) forwards; }
+@keyframes modalPop {
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* smooth scroll */
+.chat-panel { scroll-behavior: smooth; }
+
+/* checkmark animation (for user page) */
+.check-overlay {
+  position: fixed;
+  left: 50%; top: 40%;
+  transform: translate(-50%, -50%) scale(.96);
+  z-index: 2000;
+  pointer-events: none;
+}
+.check-box {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  background: var(--card);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 20px 60px rgba(2,6,23,0.18);
+  opacity: 0; transform: scale(.8);
+  transition: opacity .18s, transform .28s;
+}
+.check-box.show { opacity: 1; transform: scale(1); }
+
+/* SVG check stroke animation */
+.check-svg { width:64px; height:64px; }
+.check-svg path {
+  stroke: var(--accent);
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset .45s cubic-bezier(.2,.9,.2,1);
+}
+.check-box.show .check-svg path { stroke-dashoffset: 0; }
+
+/* small fade-out */
+.check-box.hide {
+  animation: fadeOutScale .28s ease .45s forwards;
+}
+@keyframes fadeOutScale {
+  to { opacity: 0; transform: scale(.7); }
+}
+
+/* button tiny pulse */
+.btn-primary:active { transform: translateY(1px) scale(.996); }
+
+/* theme color utility */
+.theme-swatch { width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.06);cursor:pointer;display:inline-block;margin-right:8px; }

@@ -1,0 +1,30 @@
+/* dark.css - overrides for dark mode */
+:root {
+  --bg: #0b1220;
+  --card: #0f1724;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --danger: #ff6b6b;
+  --shadow: 0 10px 40px rgba(2,6,23,0.6);
+  color-scheme: dark;
+}
+
+/* body */
+html,body { background: linear-gradient(180deg, #071123, #081426); color: #e6eef9; }
+
+/* inputs */
+input, textarea { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.06); color: #e6eef9; }
+
+/* cards */
+.card, .link-card, .modal-card, .sidebar { background: var(--card); color: #e6eef9; }
+
+/* bubbles */
+.bubble { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.04); box-shadow: none; }
+.meta { color: var(--muted); }
+
+/* buttons */
+.btn-primary { background: var(--accent); color: #071022; }
+#copyShare { background: var(--accent); }
+
+/* adjust check-box background */
+.check-box { background: rgba(255,255,255,0.03); }
